@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prateek Chainani - Professional Portfolio</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-bg: #0f0f23;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+            --gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            background: var(--dark-bg);
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(15, 15, 35, 0.95);
+            backdrop-filter: blur(20px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: #fff;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="rgba(255,255,255,0.1)"/><circle cx="75" cy="75" r="1" fill="rgba(255,255,255,0.05)"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-text .highlight {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-text p {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 2rem;
+            max-width: 500px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.95);
+            color: var(--text-dark);
+            box-shadow: 0 10px 30px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 40px rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .hero-image {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        .profile-img {
+            width: 350px;
+            height: 350px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+            border: 8px solid rgba(255, 255, 255, 0.2);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Sections */
+        .section {
+            padding: 120px 0;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-left: 5%;
+            padding-right: 5%;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--gradient);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 1.1rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            color: #fff;
+        }
+
+        .contact-item i {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: #fff;
+        }
+
+        /* Skills Section */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .skill-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .skill-icon {
+            font-size: 4rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card h3 {
+            font-size: 1.5rem;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        .skill-card p {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Achievements Section */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .achievement-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 2.5rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--gradient);
+        }
+
+        .achievement-card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+        }
+
+        .achievement-card h3 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        /* Career Objective */
+        .objective-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .objective-card i {
+            font-size: 4rem;
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+        }
+
+        .objective-card h2 {
+            color: #fff;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Contact Form */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            padding: 3rem;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .social-link {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 15px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(15, 15, 35, 0.8);
+            backdrop-filter: blur(20px);
+            padding: 3rem 0 1rem;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 5%;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--dark-bg);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 27px rgba(0, 0, 0, 0.05);
+                padding: 2rem 0;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .hero-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2rem;
+            }
+
+            .about-content,
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                justify-content: center;
+            }
+
+            .profile-img {
+                width: 250px;
+                height: 250px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark-bg);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 5px;
+        }
+
+        /* Typing Animation */
+        .typing {
+            border-right: 3px solid #fff;
+            animation: blink 1s infinite;
+        }
+
+        @keyframes blink {
+            0%, 50% { border-color: transparent; }
+            51%, 100% { border-color: #fff; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo">Prateek Chainani</div>
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#about" class="nav-link">About</a></li>
+                <li><a href="#skills" class="nav-link">Skills</a></li>
+                <li><a href="#achievements" class="nav-link">Achievements</a></li>
+                <li><a href="#career" class="nav-link">Career</a></li>
+                <li><a href="#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-text" data-aos="fade-right            <div class="hero-text" data-aos="fade-right">
+                <h1>Hi, I'm <span class="highlight">Prateek Chainani</span><br>
+                Passionate Developer & <span class="typing" id="typing-text">Data Enthusiast</span></h1>
+                <p>Computer Science student specializing in data management, software development, and modern web technologies. Building efficient, data-driven solutions with Python, SQL, and cutting-edge frontend skills.</p>
+                <div class="cta-buttons">
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-rocket"></i> Get In Touch
+                    </a>
+                    <a href="#skills" class="btn btn-secondary">
+                        <i class="fas fa-code"></i> View Skills
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image" data-aos="fade-left">
+                <img src="data:image/png;base64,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" alt="Prateek Chainani" class="profile-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section">
+        <h2 class="section-title" data-aos="fade-up">About Me</h2>
+        <div class="about-content">
+            <div data-aos="fade-up" data-aos-delay="100">
+                <p>Hello! I'm Prateek Chainani, a passionate and self-driven Computer Science student with a strong interest in data management and software development. I enjoy working with data—understanding how it is structured, stored, and optimized—and using it to solve real-world problems efficiently.</p>
+                <p>I am currently building my foundation in core areas such as Database Management Systems (DBMS), SQL, Data Structures, and programming. I also have a good working knowledge of Python, which I use to strengthen my problem-solving abilities and explore data-related concepts. Alongside this, I am familiar with basic web technologies.</p>
+                <p>My curiosity for data handling and system design motivates me to continuously improve my technical and analytical skills. With a problem-solving mindset and a commitment to learning, I aim to grow into a skilled IT professional who can contribute to building effective, data-driven solutions.</p>
+            </div>
+            <div class="contact-info" data-aos="fade-up" data-aos-delay="200">
+                <h3 style="color: #fff; margin-bottom: 2rem; text-align: center;">
+                    <i class="fas fa-user-circle" style="font-size: 2rem; margin-right: 1rem;"></i>
+                    Let's Connect
+                </h3>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <strong>Email</strong><br>
+                        prateekchainani007@gmail.com
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <div>
+                        <strong>Phone</strong><br>
+                        +91 9311836400
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <div>
+                        <strong>Instagram</strong><br>
+                        @prateek_6462
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+        <h2 class="section-title" data-aos="fade-up">Skills & Technologies</h2>
+        <div class="skills-grid">
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="100">
+                <div class="skill-icon">
+                    <i class="fab fa-python"></i>
+                </div>
+                <h3>Python</h3>
+                <p>Good working knowledge of Python for problem-solving, data processing, and automation scripts.</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="skill-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>SQL & DBMS</h3>
+                <p>Strong foundation in Database Management Systems, SQL queries, and database design.</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="skill-icon">
+                    <i class="fas fa-sitemap"></i>
+                </div>
+                <h3>Data Structures</h3>
+                <p>Solid understanding of fundamental data structures and algorithms for efficient solutions.</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="skill-icon">
+                    <i class="fab fa-html5"></i>
+                </div>
+                <h3>Web Development</h3>
+                <p>HTML, CSS fundamentals and modern frontend development practices.</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="skill-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Data Analysis</h3>
+                <p>Excel for data tracking, analysis, and visualization with advanced functions.</p>
+            </div>
+            <div class="skill-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="skill-icon">
+                    <i class="fas fa-brain"></i>
+                </div>
+                <h3>Problem Solving</h3>
+                <p>Strong logical thinking and quick learning abilities for complex challenges.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="section">
+        <h2 class="section-title" data-aos="fade-up">Achievements</h2>
+        <div class="achievements-grid">
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>Academic Projects</h3>
+                <p>Completed multiple projects focused on DBMS implementation and Data Structures applications with practical real-world scenarios.</p>
+            </div>
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fas fa-code"></i>
+                <h3>SQL Mastery</h3>
+                <p>Practiced complex SQL queries, database operations, joins, and optimization techniques through hands-on projects.</p>
+            </div>
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="300">
+                <i class="fas fa-laptop-code"></i>
+                <h3>Python Projects</h3>
+                <p>Applied Python programming for algorithmic problem-solving and data manipulation tasks.</p>
+            </div>
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="400">
+                <i class="fas fa-file-excel"></i>
+                <h3>Data Management</h3>
+                <p>Developed advanced Excel sheets for efficient data tracking, expense management, and automated reporting.</p>
+            </div>
+            <div class="achievement-card" data-aos="fade-up" data-aos-delay="500">
+                <i class="fas fa-users"></i>
+                <h3>Academic Excellence</h3>
+                <p>Actively participated in practical sessions, workshops, and academic activities demonstrating consistent performance.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Career Objective -->
+    <section id="career" class="section">
+        <div class="objective-card" data-aos="zoom-in">
+            <i class="fas fa-bullseye"></i>
+            <h2>Career Objective</h2>
+            <p style="font-size: 1.2rem; color: rgba(255,255,255,0.9); line-height: 1.8;">
+                To secure an opportunity where I can apply my knowledge of Python, data management, and software development, 
+                enhance my practical skills, and grow professionally. I aim to contribute to building efficient, data-driven 
+                solutions while continuously learning new technologies and contributing to innovative projects.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+        <h2 class="section-title" data-aos="fade-up">Get In Touch</h2>
+        <div class="contact-container">
+            <form class="contact-form" data-aos="fade-up" data-aos-delay="100" id="contactForm">
+                <div class="form-group">
+                    <input type="text" id="name" name="name" placeholder="Your Name" required>
+                </div>
+                <div class="form-group">
+                    <input type="email" id="email" name="email" placeholder="Your Email" required>
+                </div>
+                <div class="form-group">
+                    <input type="text" id="subject" name="subject" placeholder="Subject" required>
+                </div>
+                <div class="form-group">
+                    <textarea id="message" name="message" rows="6" placeholder="Your Message" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center;">
+                    <i class="fas fa-paper-plane"></i> Send Message
+                </button>
+            </form>
+            
+            <div data-aos="fade-up" data-aos-delay="200">
+                <h3 style="color: #fff; margin-bottom: 2rem; text-align: center;">
+                    Developer Info
+                </h3>
+                <div style="background: rgba(255,255,255,0.1); backdrop-filter: blur(20px); padding: 2rem; border-radius: 20px; border: 1px solid var(--glass-border);">
+                    <div class="contact-item">
+                        <i class="fas fa-user"></i>
+                        <div><strong>Name</strong><br>Silenix</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div><strong>Email</strong><br>anandins500@gmail.com</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-instagram"></i>
+                        <div><strong>Instagram</strong><br>@the_silenix</div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-linkedin"></i>
+                        <div><strong>LinkedIn</strong><br><a href="https://www.linkedin.com/in/anand-singh-37a3133a3" target="_blank" style="color: #fff;">View Profile</a></div>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="mailto:prateekchainani007@gmail.com" class="social-link" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                    <a href="tel:+919311836400" class="social-link" title="Call">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                    <a href="https://www.instagram.com/prateek_6462" class="social-link" target="_blank" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link" title="Download CV">
+                        <i class="fas fa-download"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2024 Prateek Chainani. Developed by <strong>Silenix</strong> | All Rights Reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem; opacity: 0.7;">
+                Made with ❤️ using HTML, CSS, JavaScript & PHP Ready
+            </p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script>
+        // Initialize AOS
+        AOS.init({
+            duration: 1000,
+            once: true,
+            offset: 100
+        });
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.style.background = 'rgba(15, 15, 35, 0.98)';
+                navbar.style.boxShadow = '0 10px 30px rgba(0,0,0,0.2)';
+            } else {
+                navbar.style.background = 'rgba(15, 15, 35, 0.95)';
+                navbar.style.boxShadow = 'none';
+            }
+        });
+
+        // Mobile Menu Toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Typing Animation
+        const textArray = ['Data Enthusiast', 'Web Developer', 'Python Programmer', 'SQL Expert'];
+        const typingElement = document.getElementById('typing-text');
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function typeWriter() {
+            const currentText = textArray[textIndex];
+            if (isDeleting) {
+                typingElement.textContent = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typingElement.textContent = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 50 : 100;
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000;
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textArray.length;
+            }
+
+            setTimeout(typeWriter, typeSpeed);
+        }
+        typeWriter();
+
+        // Navbar Active Link
+        window.addEventListener('scroll', () => {
+            let current = '';
+            const sections = document.querySelectorAll('section');
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= (sectionTop - 200)) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Contact Form Handler (PHP Ready)
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+
+            // Here you can integrate PHP backend
+            // For demo, simulate success
+            setTimeout(() => {
+                alert('Thank you for your message! I\'ll get back to you soon. 🚀');
+                this.reset();
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }, 2000);
+
+            // PHP Integration Example:
+            /*
+            const formData = new FormData(this);
+            fetch('contact.php', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    alert('Message sent successfully!');
+                    this.reset();
+                } else {
+                    alert('Error sending message. Please try again.');
+                }
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error sending message. Please try again.');
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            });
+            */
+        });
+
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax = document.querySelector('.hero');
+            if (parallax) {
+                parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+            }
+        });
+
+        // Counter Animation (for future use)
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter');
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const count = parseInt(counter.innerText);
+                const increment = target / 200;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(), 20);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+    </script>
+
+    <!-- PHP Contact Handler (Save as contact.php in same directory) -->
+    <?php
+    /*
+    <?php
+    if ($_POST['submit']) {
+        $name = htmlspecialchars($_POST['name']);
+        $email = htmlspecialchars($_POST['email']);
+        $subject = htmlspecialchars($_POST['subject']);
+        $message = htmlspecialchars($_POST['message']);
+        
+        $to = 'prateekchainani007@gmail.com';
+        $headers = "From: $email\r\n";
+        $headers .= "Reply-To: $email\r\n";
+        $headers .= "Content-Type: text/html; charset=UTF-    <!-- PHP Contact Handler Code (Save separately as contact.php) -->
+    <?php
+    /*
+    <?php
+    header('Content-Type: application/json');
+    
+    if ($_POST) {
+        $name = htmlspecialchars(trim($_POST['name']));
+        $email = htmlspecialchars(trim($_POST['email']));
+        $subject = htmlspecialchars(trim($_POST['subject']));
+        $message = htmlspecialchars(trim($_POST['message']));
+        
+        $to = 'prateekchainani007@gmail.com';
+        $headers = "From: $email\r\n";
+        $headers .= "Reply-To: $email\r\n";
+        $headers .= "Content-Type: text/html; charset=UTF-8\r\n";
+        
+        $email_body = "
+        <html>
+        <body>
+            <h2>New Message from Portfolio</h2>
+            <p><strong>Name:</strong> $name</p>
+            <p><strong>Email:</strong> $email</p>
+            <p><strong>Subject:</strong> $subject</p>
+            <p><strong>Message:</strong></p>
+            <p>$message</p>
+        </body>
+        </html>
+        ";
+        
+        if (mail($to, $subject, $email_body, $headers)) {
+            echo json_encode(['success' => true, 'message' => 'Message sent successfully!']);
+        } else {
+            echo json_encode(['success' => false, 'message' => 'Failed to send message.']);
+        }
+    }
+    ?>
+    */
+    ?>
+
+</body>
+</html>
